@@ -2,5 +2,3 @@ interface:
   display_name: "God Implement"
   short_description: "Implement one vertical slice with targeted feedback"
   default_prompt: "Use $god-implement to deliver this slice and verify its behavior."
-policy:
-  allow_implicit_invocation: false
