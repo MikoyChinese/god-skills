@@ -1,0 +1,6 @@
+interface:
+  display_name: "God Help"
+  short_description: "Run a risk-scaled software delivery workflow"
+  default_prompt: "Use $god-help to take this task from clarification through verified delivery."
+policy:
+  allow_implicit_invocation: false

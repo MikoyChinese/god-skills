@@ -1,0 +1,4 @@
+interface:
+  display_name: "God Debug"
+  short_description: "Diagnose bugs from a reproducible red signal"
+  default_prompt: "Use $god-debug to reproduce, diagnose, and fix this bug with evidence."

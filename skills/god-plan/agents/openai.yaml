@@ -1,0 +1,6 @@
+interface:
+  display_name: "God Plan"
+  short_description: "Split work into verified vertical delivery slices"
+  default_prompt: "Use $god-plan to turn this contract into risk-aware vertical slices."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,6 @@
+interface:
+  display_name: "God Spec"
+  short_description: "Clarify intent and write a behavioral contract"
+  default_prompt: "Use $god-spec to clarify this request and produce a concise implementation contract."
+policy:
+  allow_implicit_invocation: false

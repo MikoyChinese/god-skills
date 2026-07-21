@@ -1,0 +1,6 @@
+interface:
+  display_name: "God Handoff"
+  short_description: "Delegate work with scope and stop conditions"
+  default_prompt: "Use $god-handoff to delegate this task with a self-contained execution contract."
+policy:
+  allow_implicit_invocation: false
