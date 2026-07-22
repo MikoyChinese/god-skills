@@ -1,6 +1,6 @@
 interface:
   display_name: "God Handoff"
-  short_description: "Delegate work with scope and stop conditions"
-  default_prompt: "Use $god-handoff to delegate this task with a self-contained execution contract."
+  short_description: "Hand the current task to one fresh subagent"
+  default_prompt: "Use $god-handoff to hand this task to one fresh subagent with complete context."
 policy:
   allow_implicit_invocation: false

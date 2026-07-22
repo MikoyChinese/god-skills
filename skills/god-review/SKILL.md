@@ -1,61 +1,67 @@
 ---
 name: god-review
-description: Review a code change against its behavioral contract, repository standards, verification evidence, and applicable operational acceptance dimensions. Use for pull requests, branches, work-in-progress diffs, pre-merge checks, or the final gate in god-help. Review without editing by default; return actionable findings to the implementer unless the user explicitly requests fixes.
+description: "Review changes since a fixed point along two independent axes: repository standards and the originating spec. Use for branches, pull requests, work-in-progress changes, or requests to review since a commit, branch, tag, or merge-base."
 ---
 
 # God Review
 
-Judge the change on independent axes so one kind of success cannot hide another kind of failure.
+Review every change from a fixed point through the current worktree along two independent axes:
 
-## Pin the Review Inputs
+- **Standards**: conformance to documented repository standards and the smell baseline below.
+- **Spec**: fidelity to the originating issue, PRD, or spec.
 
-1. Resolve the fixed point or merge base and capture the exact diff.
-2. Locate the owning spec, ticket, acceptance criteria, and recorded decisions.
-3. Read repository coding, testing, compatibility, and release rules.
-4. Collect the implementer's claimed verification evidence without trusting it yet.
-5. Confirm the diff is non-empty and identify unrelated working-tree changes.
+Run both axes as parallel sub-agents when sub-agents are available so their contexts remain independent. Otherwise perform two separate passes and keep their findings separate. If `docs/agents/issue-tracker.md` is missing, use `$god-help` to initialize the project. If the current agent cannot invoke another skill, stop and tell the user to run `$god-help` explicitly, then rerun `$god-review`.
 
-If no contract exists, state that the review can judge engineering quality but cannot prove requirement fidelity.
+## 1. Pin the fixed point
 
-## Review Four Axes
+Use the commit, branch, tag, or other ref supplied by the user. Ask for one if absent and resolve it with `git rev-parse`.
 
-### Contract
+Capture the complete review corpus:
 
-Check every acceptance criterion for missing, partial, incorrect, or unrequested behavior. Flag silent scope expansion and changed assumptions.
+- Committed changes: `git diff --find-renames <fixed-point>...HEAD` and `git log <fixed-point>..HEAD --oneline`.
+- Staged changes: `git diff --cached --find-renames`.
+- Unstaged changes: `git diff --find-renames`.
+- Untracked files: `git ls-files --others --exclude-standard`, followed by the relevant contents of each listed file.
+- Worktree summary: `git status --short`.
 
-### Engineering
+Keep these sources distinguishable so a finding can identify whether it concerns committed or work-in-progress changes. Stop early only when the ref is invalid or every source is empty.
 
-Check repository standards, ownership boundaries, error behavior, state modeling, compatibility, complexity, duplication, and maintainability. Skip formatting or static issues already enforced by tools unless the tool failed to run.
+## 2. Find the spec
 
-### Verification
+Search in order:
 
-Read new and changed tests. Confirm they exercise public behavior, can fail for the regression, and use an independent expected value. Re-run the targeted commands when feasible. Do not accept an agent's summary as evidence.
+1. Issue references in commit messages; fetch them using `docs/agents/issue-tracker.md`.
+2. A path supplied by the user.
+3. A matching file under `docs/`, `specs/`, or `.scratch/`.
+4. Ask the user. If no spec exists, skip that axis and report `no spec available`.
 
-### Acceptance
+## 3. Find standards
 
-Read [acceptance-matrix.md](references/acceptance-matrix.md) and select only dimensions made relevant by the change. Verify user-visible failure states, data and compatibility boundaries, security, UI/accessibility, performance, operations, rollout, and rollback where applicable.
+Read repository files that define coding rules, such as `AGENTS.md`, `CLAUDE.md`, `CODING_STANDARDS.md`, and `CONTRIBUTING.md`. Skip anything already enforced mechanically by tooling. A documented repository rule overrides the heuristic baseline below.
 
-## Use Independent Review Selectively
+Treat every baseline smell as a judgement call, never a hard violation:
 
-Review locally by default. For high-risk work, use fresh-context reviewers for genuinely independent axes, such as contract fidelity and security or data safety. Give each reviewer the raw diff, contract, and relevant repository rules. Require analysis only and do not let reviewers edit.
+- **Mysterious Name**: a name does not reveal its purpose. Rename it; inability to name it suggests unclear design.
+- **Duplicated Code**: the same logic shape appears in multiple changed locations. Extract the shared shape.
+- **Feature Envy**: code reaches into another object's data more than its own. Move behavior toward the data.
+- **Data Clumps**: the same fields or parameters travel together. Introduce a cohesive type.
+- **Primitive Obsession**: a primitive stands in for a domain concept. Give the concept a small type.
+- **Repeated Switches**: repeated conditionals branch on the same type. Centralize the mapping or use polymorphism.
+- **Shotgun Surgery**: one logical change requires scattered edits. Gather co-changing behavior into one module.
+- **Divergent Change**: one module changes for unrelated reasons. Separate responsibilities.
+- **Speculative Generality**: abstractions or hooks serve no current requirement. Remove or inline them.
+- **Message Chains**: callers navigate long object chains. Hide traversal behind an appropriate method.
+- **Middle Man**: a type or function mostly delegates. Call the real target directly.
+- **Refused Bequest**: a subtype ignores most inherited behavior. Prefer composition.
 
-Do not add reviewers when they would repeat the same evidence or share the same blind spot.
+## 4. Run independent reviews
 
-## Report Findings First
+Give both reviewers the exact commands, commit list, worktree summary, and untracked-file contents that form the review corpus.
 
-Order findings by severity. For each finding include:
+Ask the Standards reviewer to report, per file or hunk, every documented-rule violation with the source file and rule, plus possible baseline smells by name and quoted hunk. It must distinguish hard violations from heuristics, respect repository overrides, skip tool-enforced rules, and stay under 400 words.
 
-- the violated contract, repository rule, or observable risk;
-- file and line evidence;
-- concrete impact;
-- the smallest acceptable correction or decision required.
+Ask the Spec reviewer to report missing or partial requirements, unrequested behavior or scope creep, and requirements that appear implemented incorrectly. It must quote the relevant spec line for each finding and stay under 400 words.
 
-Separate hard failures from judgment calls. Do not bury findings under a summary.
+## 5. Aggregate
 
-## Render a Verdict
-
-- **PASS:** applicable acceptance criteria and checks pass; residual risks are explicit and acceptable.
-- **REVISE:** fixable gaps remain; return specific evidence to `$god-implement` or `$god-debug`.
-- **BLOCK:** the contract is wrong or missing, a protected boundary is at risk, verification is untrustworthy, or release requires an unresolved human decision.
-
-The reviewer does not merge, deploy, or silently repair the diff. Human approval remains required where repository policy or the risk lane requires it.
+Present the reports under `## Standards` and `## Spec`, verbatim or lightly cleaned. Do not merge or rerank across axes. End with one line giving the finding count and worst issue within each axis; do not choose a single overall winner.

@@ -1,4 +1,4 @@
 interface:
   display_name: "God Review"
-  short_description: "Review code against contract and repository rules"
-  default_prompt: "Use $god-review to review this change against its contract and repository standards."
+  short_description: "Review standards and spec fidelity separately"
+  default_prompt: "Use $god-review to review committed and work-in-progress changes against repository standards and the originating spec."

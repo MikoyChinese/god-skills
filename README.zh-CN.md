@@ -2,83 +2,51 @@
 
 [English](README.md) | **简体中文**
 
-God Skills 是一组 Codex 技能，用于推动软件工作从需求澄清一直到验证完成。
-
-每个技能都是一个独立目录，以 `SKILL.md` 作为入口。`agents/openai.yaml` 文件提供展示元数据；对应技能会在需要时加载 `references/` 下的文件。
+God Skills 是一套面向 coding agent、聚焦于软件交付的工作流。
 
 ## 安装
 
-将下面这句话复制到你自己的 agent 对话框中：
+将下面这句话复制到你的 agent 对话框中：
 
 ```text
-请阅读 https://github.com/MikoyChinese/god-skills/blob/main/INSTALL.md，先询问我是要用户级安装还是项目级安装，然后安装全部 God Skills，并清理临时源码目录。
+请使用你自身内置的能力安装 https://github.com/MikoyChinese/god-skills 提供的全部 skills，不要让我安装工具或执行命令。修改文件前，先说明区别并询问我选择用户级安装（我的所有项目都可用）还是项目级安装（仅当前项目可用，并可通过版本控制与团队共享）；等待我回答后，将所有 skills 安装到当前 agent 对应范围的原生目录并逐一验证结果。
 ```
 
-## 使用
-
-通过名称显式调用技能：
+## 工作流
 
 ```text
-$god-help
-$god-spec
-$god-plan
-$god-implement
-$god-debug
-$god-review
-$god-handoff
+$god-grilling -> $god-spec -> $god-tasks -> $god-implement -> $god-review
 ```
 
-在同一个请求中说明任务和期望的结束阶段。例如：
+使用 `$god-help` 选择正确的入口，或初始化仓库的 issue tracker 与领域文档约定。
 
-```text
-使用 $god-help，将这个功能从需求澄清推进到验证完成。
-```
+`$god-grilling`、`$god-spec` 和 `$god-tasks` 应保持在同一个上下文中。每个已解除阻塞的 task 应在新的上下文中实现。
+
+当当前讨论或任务需要交给一个全新的 subagent 继续时，可独立使用 `$god-handoff`；它不是交付流程中的必经阶段。
 
 ## 技能列表
 
-| 技能 | 用途 |
+| Skill | 用途 |
 | --- | --- |
-| `$god-help` | 选择与风险匹配的工作流，并将任务引导到正确阶段 |
-| `$god-spec` | 澄清行为、边界、决策和验收标准 |
-| `$god-plan` | 将已批准的工作拆分为可独立验证的垂直切片 |
-| `$god-implement` | 实现一个已批准的切片并进行针对性验证 |
-| `$god-debug` | 复现、诊断并修复根因尚未确定的问题 |
-| `$god-review` | 根据行为契约、仓库规则和证据审查变更 |
-| `$god-handoff` | 使用明确的范围、检查项和停止条件移交或委派工作 |
-
-## 推荐流程
-
-对于明确的局部变更：
-
-```text
-$god-help -> $god-implement -> $god-review
-```
-
-对于涉及多个行为或模块的功能：
-
-```text
-$god-spec -> $god-plan -> $god-implement -> $god-review
-```
-
-对于根因未知的故障：
-
-```text
-$god-debug -> $god-review
-```
-
-不确定应选择哪个流程时，使用 `$god-help`。它会根据变更的影响范围和不确定性，选择快速、标准或高风险流程。
+| `$god-help` | 路由工作并初始化项目约定 |
+| `$god-grilling` | 通过访谈完善想法并记录领域语言和决策 |
+| `$god-spec` | 将当前讨论综合并发布为 spec |
+| `$god-tasks` | 发布带依赖关系的 tracer-bullet tasks |
+| `$god-implement` | 用面向行为的 red-green 切片实现 task |
+| `$god-review` | 分别审查代码规范与 spec 一致性 |
+| `$god-handoff` | 将当前任务交给一个全新的 subagent |
 
 ## 仓库结构
 
 ```text
 skills/
-  god-debug/
+  god-grilling/
   god-handoff/
   god-help/
   god-implement/
-  god-plan/
   god-review/
   god-spec/
+  god-tasks/
 ```
 
-复制时应保持每个技能目录完整。不要只复制 `SKILL.md`：参考资料和 agent 元数据也是技能包的一部分。
+复制时应保持每个目录完整。`SKILL.md`、`agents/` 和 `references/` 都属于技能包。

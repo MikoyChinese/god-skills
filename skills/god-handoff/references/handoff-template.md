@@ -1,74 +1,74 @@
-# Handoff Briefing Template
+# Handoff Briefing
 
-Write for a target with zero conversation context. Reference durable artifacts; inline only facts the target cannot otherwise access.
+Give this complete briefing to a fresh receiver. Omit a section only when it is genuinely not applicable. Keep references resolvable from the current workspace or explicitly inline the needed fact.
 
-```markdown
-# Task
+## Task and requested endpoint
 
-<Imperative, outcome-oriented instruction.>
+- Task:
+- Requested endpoint / definition of done:
+- Output form:
 
-## Why
+## Permitted actions
 
-<User or system problem and why this task exists.>
+State one exact line:
 
-## Owning Contract
+`Permitted actions: read and analyze only; do not modify state.`
 
-- Spec or issue: <path or URL>
-- Slice or ticket: <identifier>
-- Acceptance criteria: <IDs>
+or:
 
-## Repository Context
+`Permitted actions: modify files only within the stated scope.`
 
-- Working directory: `<path>`
-- Base revision: `<commit or branch>`
-- Repository instructions: `<paths>`
-- Relevant modules and their roles:
-  - `<path>` - <role>
+Include behavior-preservation constraints for refactoring and the rule that verification does not include repair unless repair was requested.
 
-## Current State
+## Why this exists
 
-<What is complete, failing, or uncommitted.>
+User goal, problem, and relevant motivation:
 
-## Decisions and Attempts
+## Owning contract
 
-- <Decision and rationale>
-- <Attempt and evidence for rejecting it>
+Spec, task, issue, ADR, commit, or other contract, with paths/identifiers and the clauses that govern this handoff:
 
-## Scope
+## Repository context
 
-- In scope: <ownership areas or exact files when risk requires>
-- Protected or out of scope: <behavior and areas that must remain unchanged>
+- Repository path:
+- Base revision / fixed point:
+- Applicable instructions (`AGENTS.md`, `CLAUDE.md`, and similar):
+- Relevant files and symbols:
+- Required tools or harness capabilities:
+
+## Current state and uncommitted work
+
+Describe the current implementation or discussion state, known diffs, user-owned changes to preserve, and workspace ownership. Do not include secrets or unrelated sensitive context.
+
+## Resolved decisions and failed attempts
+
+Record decisions, rejected alternatives, experiments, and failed commands with their evidence. Reference existing artifacts where possible.
+
+## Acceptance criteria
+
+- [ ]
+
+## In-scope and protected behavior
+
+- In scope:
+- Protected files, interfaces, behavior, or gates:
+- Refactoring constraints, if any:
 
 ## Verification
 
-| Purpose | Command or Action | Expected Signal |
-| --- | --- | --- |
-| <behavior> | `<command>` | <specific result> |
+- Commands (derived from repository instructions):
+- Expected signals:
+- Evidence already collected:
 
-## Stop Conditions
+## Stop conditions
 
-- <False assumption, missing decision, scope expansion, safety boundary, or unavailable signal that requires return>
+Stop and report instead of guessing when a material decision is missing, scope expands, a protected boundary must change, ownership conflicts, or verification is unavailable or fails for an unexplained reason. Preserve existing gates around commit, merge, push, deployment, release, and irreversible operations.
 
-## Return Format
+## Required return format
 
-- Status: COMPLETE | STOPPED
-- Acceptance criteria: evidence per criterion
-- Files changed: list
-- Commands: command and actual outcome
-- Deviations: explicit list
-- Stopped because: evidence and decision required
-```
+Return:
 
-## Role Suffixes
-
-For an advisor or verifier, append:
-
-```text
-Analysis only. Do not edit, create, delete, commit, merge, push, deploy, or mutate external state.
-```
-
-For an executor, append:
-
-```text
-Implement only the assigned slice. Preserve unrelated changes. Do not merge, push, deploy, or perform irreversible operations without explicit approval.
-```
+1. Result against the requested endpoint.
+2. Evidence, including paths, identifiers, commands, and outputs.
+3. Actual files changed and a scope check (or state that no files changed).
+4. Remaining uncertainty, blockers, or failed verification.

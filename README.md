@@ -2,83 +2,51 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-God Skills is a collection of Codex skills for taking software work from clarification to verified completion.
-
-Each skill is a self-contained directory with a `SKILL.md` entrypoint. The `agents/openai.yaml` files provide display metadata; files under `references/` are loaded by the corresponding skill when needed.
+God Skills is a focused software-delivery workflow for coding agents.
 
 ## Install
 
 Paste this into your agent's chat:
 
 ```text
-Read https://github.com/MikoyChinese/god-skills/blob/main/INSTALL.md, ask whether I want user-level or project-level installation, then install all God Skills and clean up the temporary source checkout.
+Install all skills from https://github.com/MikoyChinese/god-skills using your own built-in capabilities without asking me to install tools or run commands. Before changing files, explain and ask me to choose user-level installation (available in all my projects) or project-level installation (available only in the current project and shareable through version control), wait for my answer, then install every skill into your agent's native directory and verify the result.
 ```
 
-## Use
-
-Invoke a skill explicitly with its name:
+## Workflow
 
 ```text
-$god-help
-$god-spec
-$god-plan
-$god-implement
-$god-debug
-$god-review
-$god-handoff
+$god-grilling -> $god-spec -> $god-tasks -> $god-implement -> $god-review
 ```
 
-Include the task and the desired endpoint in the same request. For example:
+Use `$god-help` to choose the correct entry point or initialize a repository's issue-tracker and domain-document conventions.
 
-```text
-Use $god-help to take this feature from clarification through verified delivery.
-```
+Keep `$god-grilling`, `$god-spec`, and `$god-tasks` in one context. Implement each unblocked task in a fresh context.
+
+Use `$god-handoff` independently when the current discussion or task should continue in one fresh subagent; it is not a required delivery phase.
 
 ## Skills
 
-| Skill | Use it for |
+| Skill | Purpose |
 | --- | --- |
-| `$god-help` | Choose a risk-scaled workflow and route the task through the right phases |
-| `$god-spec` | Clarify behavior, boundaries, decisions, and acceptance criteria |
-| `$god-plan` | Split approved work into independently verifiable vertical slices |
-| `$god-implement` | Implement one approved slice with targeted verification |
-| `$god-debug` | Reproduce, diagnose, and fix an issue whose cause is not yet proven |
-| `$god-review` | Review a change against its contract, repository rules, and evidence |
-| `$god-handoff` | Transfer or delegate work with scope, checks, and stop conditions |
-
-## Recommended flows
-
-For a clear, local change:
-
-```text
-$god-help -> $god-implement -> $god-review
-```
-
-For a feature with multiple behaviors or modules:
-
-```text
-$god-spec -> $god-plan -> $god-implement -> $god-review
-```
-
-For a bug with an unknown root cause:
-
-```text
-$god-debug -> $god-review
-```
-
-Use `$god-help` when you are unsure which flow fits. It selects a quick, standard, or high-risk lane based on the change's blast radius and uncertainty.
+| `$god-help` | Route work and initialize project conventions |
+| `$god-grilling` | Sharpen an idea and record domain language and decisions |
+| `$god-spec` | Synthesize and publish the current discussion as a spec |
+| `$god-tasks` | Publish dependency-aware tracer-bullet tasks |
+| `$god-implement` | Build a task with behavior-focused red-green slices |
+| `$god-review` | Review standards and spec fidelity as separate axes |
+| `$god-handoff` | Transfer the current task to one fresh subagent |
 
 ## Repository layout
 
 ```text
 skills/
-  god-debug/
+  god-grilling/
   god-handoff/
   god-help/
   god-implement/
-  god-plan/
   god-review/
   god-spec/
+  god-tasks/
 ```
 
-Keep each skill directory intact when copying it. Do not copy only `SKILL.md`: references and agent metadata are part of the skill package.
+Keep each directory intact when copying it. `SKILL.md`, `agents/`, and `references/` are all part of the skill package.

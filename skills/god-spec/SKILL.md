@@ -1,66 +1,50 @@
 ---
 name: god-spec
-description: Clarify a software request and produce a concise behavioral contract with decisions, acceptance criteria, constraints, and scope. Use when requirements are ambiguous, a feature or refactor needs a PRD/spec, stakeholders need a shared definition of done, or god-help selects the standard or high-risk lane. Skip persistent documentation for clear, local, reversible changes unless the user requests it.
+description: Turn the current conversation into a spec and publish it to the configured project issue tracker. Use after requirements have been discussed and should be synthesized without another interview.
 ---
 
 # God Spec
 
-Normally reach this phase through `$god-help`; invoke it directly when the user explicitly wants a behavioral contract.
+Turn the current conversation and codebase understanding into a spec. Do not interview the user again; synthesize what is already known. If `docs/agents/issue-tracker.md` or `docs/agents/domain.md` is missing, use `$god-help` to initialize the project first.
 
-Turn an idea into an implementation-independent contract. End with shared understanding, not code.
+## Process
 
-## Discover Facts First
+1. Explore the repository if needed. Read the applicable domain glossary and ADRs following `docs/agents/domain.md`; use their vocabulary and respect recorded decisions.
+2. Identify the public seams where the feature will be tested. Prefer existing seams, choose the highest practical seam, and minimize the number of new seams. Confirm the proposed seams with the user.
+3. Write the spec below and publish it using `docs/agents/issue-tracker.md`. If the tracker supports labels, apply `ready-for-agent`; no further triage is needed.
 
-1. Read repository instructions, product or domain docs, existing specs, and relevant decisions.
-2. Inspect current behavior and prior art in code and tests.
-3. Use the repository's vocabulary. Surface conflicts between docs, code, and the user's terms.
-4. Research facts that tools can answer instead of asking the user.
+## Spec template
 
-## Resolve Decisions
+```markdown
+## Problem Statement
 
-Separate facts from decisions.
+Describe the user's problem from the user's perspective.
 
-- For each unresolved decision, ask one focused question when interaction is available.
-- Include a recommended answer and its tradeoff.
-- Do not ask questions whose answers are already in the repository.
-- Do not silently settle product, policy, compatibility, or scope decisions.
-- Use a throwaway prototype only when executable evidence is cheaper than further discussion.
+## Solution
 
-Stop interviewing when the behavior is clear enough for the selected risk lane. Completeness is not a license to create speculative requirements.
+Describe the solution from the user's perspective.
 
-## Write the Contract
+## User Stories
 
-Read [spec-template.md](references/spec-template.md) and keep only applicable sections.
+Provide an extensive numbered list covering every aspect of the feature:
 
-Write observable outcomes rather than implementation steps. Acceptance criteria must identify:
+1. As a <actor>, I want <feature>, so that <benefit>.
 
-- the actor or caller;
-- the triggering condition;
-- the observable success or failure result;
-- the evidence that can verify it.
+## Implementation Decisions
 
-Include non-functional requirements only when the change makes them relevant. Explicitly consider compatibility, data, security, privacy, accessibility, performance, operations, rollout, and rollback; mark applicable items, not every item.
+Record decided modules and interfaces, technical clarifications, architecture, schema changes, API contracts, and interactions.
 
-## Keep the Spec Stable
+Do not include file paths or ordinary code snippets because they become stale. A prototype snippet may be included only when it captures a decision more precisely than prose; trim it to the decision-rich portion and identify it as prototype-derived.
 
-- Avoid file paths, line numbers, and code excerpts unless a stable public contract cannot be expressed clearly without them.
-- Keep domain terms and irreversible decisions in their existing durable owners when the repository has them.
-- Reference existing artifacts instead of copying them.
-- Record unresolved questions explicitly. Do not hide them as implementation assumptions.
+## Testing Decisions
 
-## Persist Deliberately
+Describe behavior-focused tests, the agreed public seams/modules, and similar tests already present in the repository.
 
-Follow the repository's spec or issue-tracker convention. If none exists, keep the contract in the conversation unless the user or orchestrator needs a cross-session artifact. Do not invent a documentation hierarchy for one task.
+## Out of Scope
 
-## Completion Gate
+State what this spec intentionally excludes.
 
-Finish when:
+## Further Notes
 
-- the problem and desired outcome are distinct;
-- acceptance criteria are observable and testable;
-- decisions and constraints are explicit;
-- out-of-scope behavior is named;
-- material open questions are resolved or deliberately blocking;
-- the user has confirmed any genuine product decisions.
-
-Do not implement from this skill. Hand the approved contract to `$god-plan` or `$god-implement`.
+Record any remaining relevant context.
+```

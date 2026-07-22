@@ -1,6 +1,6 @@
 interface:
   display_name: "God Help"
-  short_description: "Run a risk-scaled software delivery workflow"
-  default_prompt: "Use $god-help to take this task from clarification through verified delivery."
+  short_description: "Recommend a God Skills flow or initialize a project"
+  default_prompt: "Use $god-help to tell me which God Skill or flow fits my situation, or initialize this repository when I ask for setup."
 policy:
   allow_implicit_invocation: false

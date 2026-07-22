@@ -1,4 +1,6 @@
 interface:
   display_name: "God Implement"
-  short_description: "Implement one vertical slice with targeted feedback"
-  default_prompt: "Use $god-implement to deliver this slice and verify its behavior."
+  short_description: "Implement a task with red-green slices"
+  default_prompt: "Use $god-implement to implement this spec or task, verify it, run $god-review, and commit only when explicitly required."
+policy:
+  allow_implicit_invocation: false

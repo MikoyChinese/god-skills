@@ -1,0 +1,6 @@
+interface:
+  display_name: "God Grilling"
+  short_description: "Sharpen an idea through a documented interview"
+  default_prompt: "Use $god-grilling to stress-test this idea and record the domain decisions we resolve."
+policy:
+  allow_implicit_invocation: false

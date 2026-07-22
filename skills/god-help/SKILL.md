@@ -1,95 +1,91 @@
 ---
 name: god-help
-description: Orchestrate a risk-scaled software delivery workflow from clarification through verified completion. Use when the user explicitly asks to run the god workflow, wants a feature or refactor taken through multiple delivery phases, or needs help choosing how much process a coding task deserves. Do not use for a pure explanation, a research-only request, or a trivial command that has no code-delivery lifecycle.
+description: Explain which God Skill or workflow fits the user's situation, or initialize a repository with the issue-tracker and domain-document conventions those skills require. Use when the user explicitly invokes $god-help for routing guidance or project setup.
 ---
 
 # God Help
 
-Run one thin delivery spine and add ceremony only when risk earns it.
+Act as both a router over the skills in this repository and the one-time project initializer. When routing, recommend the next skill or flow to the user; do not invoke downstream skills on the user's behalf. Give the exact `$god-*` invocation and stop after the recommendation unless the user also explicitly asks to initialize the project.
 
-Treat the user's requested endpoint as a hard upper bound. "Plan only," "review only," and "analysis only" must stop at that phase even when the selected lane normally continues further.
+## Route the work
 
-## Establish Local Authority
+Recommend this main flow for an idea that should become shipped code:
 
-Before choosing a lane:
+1. Tell the user to run `$god-grilling` to sharpen the idea in the current codebase while recording resolved domain language and durable decisions.
+2. Explain whether the build appears to span multiple fresh sessions.
+   - For multi-session work, recommend `$god-spec`, then `$god-tasks`. Recommend a fresh context for each unblocked task with `$god-implement`.
+   - For small work whose questions are already settled, recommend `$god-implement` in the current context.
+3. Explain that `$god-implement` finishes by invoking `$god-review` and commits only when explicitly required.
 
-1. Read repository instructions and relevant durable docs.
-2. Inspect the working tree and preserve unrelated changes.
-3. Read the current implementation, nearby tests, and recent conventions.
-4. Discover exact verification commands; never guess them.
-5. Let repository rules override this skill and every child skill.
+Keep grilling, spec creation, and task breakdown in one unbroken context so each phase retains the preceding reasoning. After tasks are published, clear context between implementations and work the dependency frontier: any task whose blockers are complete.
 
-## Choose One Lane
+Recommend an entry point for direct requests as follows:
 
-Read [risk-lanes.md](references/risk-lanes.md) when the lane is not obvious.
+- An unclear plan, decision, or feature in a codebase: `$god-grilling`.
+- A settled conversation that needs a PRD/spec: `$god-spec`.
+- A plan or spec that needs vertical-slice tasks: `$god-tasks`.
+- A concrete spec or task ready to build: `$god-implement`.
+- A branch, PR, or diff that needs review against standards and intent: `$god-review`.
+- An explicit request to transfer the current discussion or task to one fresh subagent: `$god-handoff`.
+- A huge, foggy effort that cannot be held in one session: first identify and resolve decision questions across sessions, preserving a shared decision map; once the path is clear, rejoin at `$god-spec`. This repository intentionally has no separate wayfinding skill.
+- A question needing runnable evidence before the plan can settle: build the smallest throwaway prototype that answers only that question, preserve the conclusion rather than the prototype, then return to `$god-grilling`. This repository intentionally has no separate prototype skill.
 
-### Quick
+If `docs/agents/issue-tracker.md` or `docs/agents/domain.md` is missing, tell the user that project initialization is required before the first engineering flow. Initialize it during the current invocation only when the user explicitly asks for setup; otherwise tell the user to run `$god-help` and request initialization.
 
-Use for clear, local, reversible changes with low blast radius.
+## Initialize the project
 
-`compact contract -> one slice -> implement -> targeted checks -> review`
+This is prompt-driven. Explore, present findings, confirm choices, then write. Do not silently choose a materially different tracker or agent-instruction file.
 
-Keep the contract in the conversation. Do not create a spec or ticket file unless the user asks.
+### 1. Explore
 
-### Standard
+Inspect:
 
-Use for new behavior, cross-module work, meaningful ambiguity, or changes that need more than one vertical slice.
+- `git remote -v` and `.git/config`.
+- The active agent's documented native root instruction file, plus other agent instruction files such as `AGENTS.md` and `CLAUDE.md` that may already exist.
+- Root `CONTEXT.md` and `CONTEXT-MAP.md`.
+- `docs/adr/`, `src/*/docs/adr/`, `docs/agents/`, and `.scratch/`.
+- Monorepo signals such as `pnpm-workspace.yaml`, a `workspaces` field, or populated `packages/*/src/` directories.
 
-`$god-spec -> $god-plan -> $god-implement per slice -> $god-review`
+### 2. Confirm configuration
 
-Persist a spec or tickets only when the repository already has a convention, the work crosses sessions, or several people or agents need the artifact.
+Summarize what exists and what is missing. Ask one section at a time, leading with the recommended answer.
 
-### High Risk
+For the issue tracker, recommend GitHub when a remote points to GitHub. Otherwise offer GitHub, local Markdown, or a user-described tracker such as Jira or Linear. Explain that `$god-spec`, `$god-tasks`, and `$god-review` use this choice. Record it in `docs/agents/issue-tracker.md`.
 
-Use for security, authorization, data migration, public compatibility, concurrency, irreversible operations, core architecture, or large blast radius.
+Default domain docs to single-context: root `CONTEXT.md` plus `docs/adr/`. Only offer multi-context, with root `CONTEXT-MAP.md` pointing to per-context files, when genuine monorepo signals exist.
 
-`$god-spec -> $god-plan with execution contract -> optional independent advice -> isolated $god-handoff -> independent $god-review -> human merge/release gate`
+### 3. Show the draft
 
-Do not delegate automatically. Explain why independent execution or review reduces a concrete risk first.
+Before writing, show the proposed `## Agent skills` block and the complete contents of `docs/agents/issue-tracker.md` and `docs/agents/domain.md`. Let the user revise them.
 
-## Route the Work
+### 4. Write
 
-- Use `$god-spec` when behavior, boundaries, or decisions are unclear.
-- Use `$god-plan` when work needs multiple slices, dependencies, or a high-risk execution contract.
-- Use `$god-debug` instead of ordinary implementation when the cause of a failure is unknown.
-- Use `$god-implement` for one approved vertical slice.
-- Use `$god-review` before completion.
-- Use `$god-handoff` only for explicit delegation, a context boundary, or justified isolation.
+Determine the native root instruction file for the agent currently running the skill; do not choose based only on which files already exist. Use `AGENTS.md` for Codex and `CLAUDE.md` for Claude Code. For another agent, use its documented native file. If the current agent or its native file cannot be identified reliably, ask the user which file to use.
 
-Do not generate parallel artifacts that restate the same decision.
+Update the native file's existing `## Agent skills` block in place without changing surrounding user content. If that file does not exist, show its proposed contents and ask before creating it. Do not write the block into another agent's instruction file merely because that file already exists.
 
-## Preserve Artifact Ownership
+Use this block:
 
-- **Spec:** why the change exists and what observable behavior must hold.
-- **Plan or tickets:** delivery order, dependencies, and per-slice acceptance.
-- **Handoff:** execution context, scope, checks, and stop conditions.
-- **Diff and command output:** what actually changed and what was verified.
+```markdown
+## Agent skills
 
-Update the owning artifact when a decision changes. Never create a competing source of truth.
+### Issue tracker
 
-## Enforce Phase Gates
+[One-line summary]. See `docs/agents/issue-tracker.md`.
 
-Do not advance until the current gate is satisfied:
+### Domain docs
 
-1. **Contract gate:** expected behavior, acceptance criteria, and out-of-scope boundaries are clear enough for the lane.
-2. **Plan gate:** each planned slice is independently verifiable and its blockers are known.
-3. **Implementation gate:** the slice passes its targeted checks and deviations are recorded.
-4. **Review gate:** contract fidelity, repository standards, and applicable acceptance dimensions pass.
+[One-line summary: single-context or multi-context]. See `docs/agents/domain.md`.
+```
 
-When a gate fails, return to the owning phase. Do not patch ambiguity downstream.
+Seed the generated files from the matching bundled references:
 
-## Keep Human Control at Real Decisions
+- [issue-tracker-github.md](references/issue-tracker-github.md)
+- [issue-tracker-local.md](references/issue-tracker-local.md)
+- [domain.md](references/domain.md)
 
-Ask the user only for decisions that cannot be derived from the repository or environment. Give a recommendation and rationale for each decision. Require explicit human approval for irreversible changes, material scope changes, merge, rollout, and release.
+For another tracker, write its read, create, label/status, comment, close, and blocking-link workflows from the user's description.
 
-## Finish
+### 5. Finish
 
-Report:
-
-- the lane used and why;
-- the behavior delivered;
-- files or artifacts changed;
-- verification commands and outcomes;
-- deviations, residual risks, and any unverified acceptance dimensions.
-
-Do not claim success from agent consensus alone. Ground completion in code, commands, and observable behavior.
+Report which files were created or updated and that `$god-spec`, `$god-tasks`, `$god-implement`, and `$god-review` will consume them. The user can edit `docs/agents/*.md` directly later; rerun initialization only to switch trackers or reset the setup.
