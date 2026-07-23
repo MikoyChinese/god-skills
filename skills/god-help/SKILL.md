@@ -50,7 +50,7 @@ Inspect:
 
 Summarize what exists and what is missing. Ask one section at a time, leading with the recommended answer.
 
-For the issue tracker, recommend GitHub when a remote points to GitHub. Otherwise offer GitHub, local Markdown, or a user-described tracker such as Jira or Linear. Explain that `$god-spec`, `$god-tasks`, and `$god-review` use this choice. Record it in `docs/agents/issue-tracker.md`.
+For the issue tracker, always present the available choices: GitHub Issues, local Markdown, or a user-described tracker such as Jira, Linear, or GitLab Issues. When a remote points to GitHub, recommend GitHub Issues first, but do not treat that recommendation as confirmation or hide the alternatives. Explain that `$god-spec`, `$god-tasks`, and `$god-review` use this choice. Record it in `docs/agents/issue-tracker.md`.
 
 Default domain docs to single-context: root `CONTEXT.md` plus `docs/adr/`. Only offer multi-context, with root `CONTEXT-MAP.md` pointing to per-context files, when genuine monorepo signals exist.
 
