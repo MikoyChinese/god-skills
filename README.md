@@ -4,6 +4,10 @@
 
 God Skills is a focused software-delivery workflow for coding agents.
 
+## Upstream reference
+
+This project is based on and adapted from [mattpocock/skills](https://github.com/mattpocock/skills).
+
 ## Install
 
 Paste this into your agent's chat:
