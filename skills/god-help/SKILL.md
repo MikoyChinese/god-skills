@@ -22,7 +22,7 @@ Keep grilling, spec creation, and task breakdown in one unbroken context so each
 Recommend an entry point for direct requests as follows:
 
 - An unclear plan, decision, or feature in a codebase: `$god-grilling`.
-- A settled conversation that needs a PRD/spec: `$god-spec`.
+- A settled conversation that needs a spec: `$god-spec`.
 - A plan or spec that needs vertical-slice tasks: `$god-tasks`.
 - A concrete spec or task ready to build: `$god-implement`.
 - A branch, PR, or diff that needs review against standards and intent: `$god-review`.

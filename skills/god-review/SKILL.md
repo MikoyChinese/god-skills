@@ -8,9 +8,9 @@ description: "Review changes since a fixed point along two independent axes: rep
 Review every change from a fixed point through the current worktree along two independent axes:
 
 - **Standards**: conformance to documented repository standards and the smell baseline below.
-- **Spec**: fidelity to the originating issue, PRD, or spec.
+- **Spec**: fidelity to the originating issue or spec.
 
-Run both axes as parallel sub-agents when sub-agents are available so their contexts remain independent. Otherwise perform two separate passes and keep their findings separate. If `docs/agents/issue-tracker.md` is missing, use `$god-help` to initialize the project. If the current agent cannot invoke another skill, stop and tell the user to run `$god-help` explicitly, then rerun `$god-review`.
+Run both axes as parallel sub-agents when sub-agents are available so their contexts remain independent — dispatch them with the harness's subagent mechanism, one message with two calls where the harness supports it, and pick its most general-purpose agent for both: each must read files and run `git`, so a search-only agent is too narrow. Otherwise perform two separate passes and keep their findings separate. If `docs/agents/issue-tracker.md` is missing, use `$god-help` to initialize the project. If the current agent cannot invoke another skill, stop and tell the user to run `$god-help` explicitly, then rerun `$god-review`.
 
 ## 1. Pin the fixed point
 
