@@ -5,7 +5,7 @@ description: Implement work described by a spec or task using behavior-focused r
 
 # God Implement
 
-Implement the work described by the user, spec, or task. Read the applicable domain glossary and ADRs first. If the request points to a tracker item, fetch its full body and comments using `docs/agents/issue-tracker.md`.
+Implement the work described by the user, spec, or task. Read the applicable domain glossary and ADRs first. If the request points to a tracker item, fetch its full body and comments using `docs/agents/issue-tracker.md`. If `docs/agents/issue-tracker.md` or `docs/agents/domain.md` is missing, use `$god-help` to initialize the project first. If the current agent cannot invoke `$god-help`, stop and tell the user to run `$god-help` explicitly and request initialization, then rerun `$god-implement`.
 
 ## Test-driven implementation
 

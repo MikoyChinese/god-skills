@@ -5,7 +5,7 @@ description: Turn the current conversation into a spec and publish it to the con
 
 # God Spec
 
-Turn the current conversation and codebase understanding into a spec. Do not interview the user again; synthesize what is already known. If `docs/agents/issue-tracker.md` or `docs/agents/domain.md` is missing, use `$god-help` to initialize the project first.
+Turn the current conversation and codebase understanding into a spec. Do not interview the user again; synthesize what is already known. If `docs/agents/issue-tracker.md` or `docs/agents/domain.md` is missing, use `$god-help` to initialize the project first. If the current agent cannot invoke `$god-help`, stop and tell the user to run `$god-help` explicitly and request initialization, then rerun `$god-spec`.
 
 ## Process
 

@@ -5,7 +5,7 @@ description: Break a plan, spec, or conversation into tracer-bullet vertical-sli
 
 # God Tasks
 
-Break the plan, spec, or current conversation into tasks that each deliver a narrow, complete, verifiable behavior. If `docs/agents/issue-tracker.md` or `docs/agents/domain.md` is missing, use `$god-help` to initialize the project first.
+Break the plan, spec, or current conversation into tasks that each deliver a narrow, complete, verifiable behavior. If `docs/agents/issue-tracker.md` or `docs/agents/domain.md` is missing, use `$god-help` to initialize the project first. If the current agent cannot invoke `$god-help`, stop and tell the user to run `$god-help` explicitly and request initialization, then rerun `$god-tasks`.
 
 ## 1. Gather context
 
